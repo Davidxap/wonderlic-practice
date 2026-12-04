@@ -1,0 +1,11 @@
+.claude/
+.codex/
+.gemini/
+.opencode/
+.atl/
+.local/
+odd/.private/
+HANDOFF.md
+.vercel/
+.env*
+node_modules/
