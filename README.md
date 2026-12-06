@@ -4,13 +4,14 @@ Free practice for the timed cognitive section of the Wonderlic test: **50 questi
 
 Take a full timed test, see every answer and how long each one took, and get a short plan that tells you what to study, what to speed up and what to skip.
 
-> Not affiliated with or endorsed by Wonderlic, Inc. The questions are original and only similar in style to the real test. No practice tool can guarantee a score.
+> Not affiliated with or endorsed by Wonderlic, Inc. The questions are original, modeled on the publicly described question types and difficulty progression; they are not real test items. No practice tool can guarantee a score.
 
 ## What you get
 
 | Section | What it does |
 |---|---|
-| **Practice tests** | 5 fixed full tests (same questions every retake, so you can measure progress) plus unlimited random, half (25 · 6:00) and sprint (10 · 2:24) tests. |
+| **Level path** | Easy, Medium and Hard tests of 20 questions at the real pace (4:48). Score 16/20 to unlock the next level, 18/20 to skip one. |
+| **Practice tests** | 5 fixed full tests, ordered from easy to hard like the real test, (same questions every retake, so you can measure progress) plus unlimited random, half (25 · 6:00) and sprint (10 · 2:24) tests. |
 | **Results** | Score, pace, time spent on every question, accuracy and average time per category, and the full answer list with an explanation for each item. Filter by wrong or skipped, or by questions over 30 s. |
 | **Study advice** | For each category: *Study first*, *Build speed*, or *Don't spend time here*, plus time-management tips (ran out of time, stopped early, rushed). One click opens a drill for that category. |
 | **Topic drills** | Untimed questions with instant feedback, filtered by Math, Series, Verbal, Logic or Attention. |
@@ -19,10 +20,11 @@ Take a full timed test, see every answer and how long each one took, and get a s
 
 ## How to use it
 
-1. Take **Test 1** as your baseline.
-2. Read **What to do next** on the results screen and the matching lessons in the study guide.
-3. Drill your weak categories until you get 8 of 10 right.
-4. Take Tests 2–5 over the next days. Aim for 28 or more.
+1. Climb the **level path**: Easy, then Medium, then Hard.
+2. Take **Test 1** as your baseline.
+3. Read **What to do next** on the results screen and the matching lessons in the study guide.
+4. Drill your weak categories until you get 8 of 10 right.
+5. Take Tests 2–5 over the next days. Aim for 28 or more.
 
 ## Stack
 

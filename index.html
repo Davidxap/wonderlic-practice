@@ -38,6 +38,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .preset{text-align:left;padding:14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);min-height:44px}
 .preset b{display:block;font:700 22px "Space Grotesk",sans-serif}
 .preset small{display:block;color:var(--mut);font-size:13px}
+.preset:disabled{opacity:.5;cursor:not-allowed}
+.lvbar{height:6px;border-radius:3px;background:var(--line);margin-top:8px;overflow:hidden}.lvbar i{display:block;height:100%;background:var(--acc)}
 .preset.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
 .bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between}
 .timer{font:700 clamp(36px,6vw,56px)/1 "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
@@ -104,8 +106,11 @@ summary{cursor:pointer;list-style-position:outside}
   <div class="panel">
    <h2>Pick a test and start</h2>
    <p class="meta">About 14 seconds per question. Wonderlic says test takers are not expected to finish all 50; your score is the number of correct answers.</p>
+   <h3>Level path · 20 questions · 4:48 each</h3>
+   <p class="meta" style="margin:0">Same pace as the real test. Score 16/20 to unlock the next level, or 18/20 to skip one. Then take the full tests.</p>
+   <div class="presets" id="levels"></div>
    <h3>Full practice tests · 50 questions · 12:00</h3>
-   <p class="meta" style="margin:0">Each one is fixed: same questions every time you retake it, and no two share a verbal or logic question.</p>
+   <p class="meta" style="margin:0">Each one is fixed: same questions every time you retake it, and no two share a verbal or logic question. Like the real test, questions get harder as you go.</p>
    <div class="presets" id="fixed"></div>
    <h3>More practice</h3>
    <div class="presets" id="presets">
@@ -115,7 +120,7 @@ summary{cursor:pointer;list-style-position:outside}
    </div>
    <div class="row"><button class="btn pri" id="start">Start Test 1</button><span class="kbd">Keys: 1–5 or A–E to answer, ← → to move</span></div>
   </div>
-  <div class="panel"><h3>Your attempts</h3><p class="meta" id="histEmpty">No attempts in this browser yet. Take Test 1 as your baseline.</p><ul class="hist" id="hist"></ul></div>
+  <div class="panel"><h3>Your attempts</h3><p class="meta" id="histEmpty">No attempts in this browser yet. Start with the Easy level and climb.</p><ul class="hist" id="hist"></ul></div>
  </div>
  <div id="exam" hidden>
   <div class="bar"><div><div class="timer" id="timer">12:00</div><div class="meta" id="prog"></div></div><div class="row"><button class="btn" id="prev">← Back</button><button class="btn" id="next">Skip →</button><button class="btn pri" id="finish">Finish</button></div></div>
@@ -400,8 +405,22 @@ interest(){const P=R(2,20)*100,r=R(2,8),t=R(2,5),I=P*r*t/100;
 convert(){const t=R(0,2);
  if(t===0){const f=R(2,9),i=R(1,11),a=f*12+i;return mk('Math',`How many inches are in ${f} feet ${i} inches?`,a,[f*10+i,f+i,...near(a)],`${f} × 12 = ${f*12}, plus ${i} = ${a}.`)}
  if(t===1){const h=R(1,5),m=pick([5,10,15,20,25,30,40,45,50]),a=h*60+m;return mk('Math',`A flight lasts ${h} hours ${m} minutes. How many minutes is that?`,a,[h*100+m,h*60,...near(a,String,5)],`${h} × 60 = ${h*60}, plus ${m} = ${a}.`)}
- const y=R(2,6),a=y*3;return mk('Math',`How many feet are in ${y} yards?`,a,[y*12,y*36,...near(a)],`1 yard = 3 feet: ${y} × 3 = ${a}.`)}
+ const y=R(2,6),a=y*3;return mk('Math',`How many feet are in ${y} yards?`,a,[y*12,y*36,...near(a)],`1 yard = 3 feet: ${y} × 3 = ${a}.`)},
+together(){const[a,b]=pick([[2,3],[3,6],[4,12],[2,6],[4,6],[6,12],[2,4],[5,20],[3,12],[6,3]]),m=60*a*b/(a+b),hm=x=>`${Math.floor(x/60)} h ${x%60} min`;
+ return mk('Math',`Ann can clean the office alone in ${a} hours. Ben can do it alone in ${b} hours. How long does it take them working together?`,hm(m),[hm(30*(a+b)),hm(60*Math.min(a,b)),hm(m+20),hm(Math.max(10,m-20))],`Add rates: 1/${a} + 1/${b} = ${a+b}/${a*b} of the job per hour, so ${a*b}/${a+b} h = ${m} min = ${hm(m)}.`)},
+discount(){const p1=pick([10,20,30,40,50]),p2=pick([10,20,25,50]),t=100-(100-p1)*(100-p2)/100;
+ return mk('Math',`A coat is marked down ${p1}%, and then the sale price is marked down another ${p2}%. What is the total discount from the original price?`,t+'%',[(p1+p2)+'%',...near(t,v=>v+'%',2)],`Keep what is left: ${100-p1}% × ${100-p2}% = ${100-t}%. Total discount = ${t}%, not ${p1+p2}%.`)},
+series2(){const t=R(0,2);let s,nx,exp;
+ if(t===0){const a=R(1,4);s=[a];for(let k=0;k<5;k++)s.push(s[k]*2+1);nx=s.pop();exp='Each term is double the previous one plus 1.'}
+ else if(t===1){const a=R(1,5),b=R(15,25),x=R(2,4),y=R(1,3);s=[];for(let k=0;k<7;k++)s.push(k%2?b-y*((k-1)/2):a+x*(k/2));nx=s.pop();exp=`Two series interleaved: odd positions +${x} (${a}, ${a+x}…), even positions −${y} (${b}, ${b-y}…).`}
+ else{const a=R(1,9);s=[a];for(let k=0;k<5;k++)s.push(s[k]+2**k);nx=s.pop();exp='The differences double: +1, +2, +4, +8, +16.'}
+ return mk('Series',`What number comes next?\n${s.join(',  ')},  ___`,nx,near(nx,String,Math.max(1,Math.round(nx/12))),exp)}
 };
+// difficulty per generator: 1 easy, 2 medium, 3 hard
+const GL={pct:1,rate:1,convert:1,syn:1,ant:1,analogy:1,odd:1,scramble:1,letters:1,series:2,work:2,frac:2,avg:2,ratio:2,pchg:2,profit:2,cmp:2,day:2,dup:2,order:2,names:2,interest:2,bulk:3,age:3,area:3,syllo:3,together:3,discount:3,series2:3};
+const LVN=['Easy','Medium','Hard'],LVQ=20,LVS=288,PASS=16,JUMP=18;
+// bank items have no level field: proverbs, syllogisms and multi-step items are hard; one-step items are easy
+const bankLevel=b=>/mean the same|conclusion is|clock|cut into pieces|MUST|related to D|Five people|every member/.test(b[1])?3:/ is to |does NOT belong\? [A-Z][a-z]+,|comes next\? (Monday|January)|^What is \d+% of|8 apples|100,  50/.test(b[1])?1:2;
 
 // [category, question, correct, wrongs, explanation]
 const BANK=[
@@ -478,7 +497,8 @@ const BANK=[
 ['Attention','How many pairs are EXACTLY the same?\n1458 Oak Street     1458 Oak Street\n2390 Pine Avenue     2309 Pine Avenue\n77 Maple Drive     77 Maple Drive\n601 Birch Road     610 Birch Road\n3125 Cedar Lane     3125 Cedar Lane','3',['1','2','4','5'],'Pine and Birch swap digits; the other three match.'],
 ['Attention','How many of these names are spelled EXACTLY the same in both columns?\nMcAllister, J.     McAlister, J.\nO\'Donnell, P.     O\'Donnell, P.\nVanderberg, K.     Vanderburg, K.\nFitzgerald, M.     Fitzgerald, M.\nKowalczyk, A.     Kowalcyzk, A.','2',['0','1','3','4'],'Identical: O\'Donnell and Fitzgerald. The others change or swap a letter.']
 ];
-const fromBank=b=>mk(b[0],b[1],b[2],b[3],b[4]);
+const fromBank=b=>({...mk(b[0],b[1],b[2],b[3],b[4]),d:bankLevel(b)});
+const gen=k=>({...GEN[k](),d:GL[k]});
 const GK=Object.keys(GEN),GCAT={};for(const k of GK)GCAT[k]=GEN[k]().cat;
 const CATS=['Math','Series','Verbal','Logic','Attention'];
 const NFIX=5,PER=Math.floor(BANK.length/NFIX);
@@ -488,13 +508,20 @@ function buildExam(n,test){
  if(test){rnd=seeded(9001);const order=shuf(BANK.map((_,i)=>i));rnd=seeded(test*7919);pool=order.slice((test-1)*PER,test*PER).map(i=>BANK[i])}
  else pool=shuf(BANK).slice(0,Math.round(n*.3));
  const qs=pool.map(fromBank);let ks=[];
- while(qs.length<n){if(!ks.length)ks=shuf(GK);qs.push(GEN[ks.pop()]())}
- const out=shuf(qs);rnd=prev;return out;
+ while(qs.length<n){if(!ks.length)ks=shuf(GK);qs.push(gen(ks.pop()))}
+ // like the real test: easier items first, harder ones at the end
+ const out=shuf(qs).sort((a,b)=>a.d-b.d);rnd=prev;return out;
+}
+// level test: LVQ questions of one difficulty, bank items never repeated within a test
+function buildLevel(lv){
+ const g=GK.filter(k=>GL[k]===lv),b=shuf(BANK.filter(x=>bankLevel(x)===lv)),qs=[];
+ while(qs.length<LVQ)qs.push(b.length&&rnd()<.35?fromBank(b.pop()):gen(pick(g)));
+ return qs;
 }
 function nextPractice(cat){
  const g=GK.filter(k=>cat==='All'||GCAT[k]===cat),b=BANK.filter(x=>cat==='All'||x[0]===cat);
  const pool=[...g.flatMap(k=>[k,k,k]),...b.map((_,i)=>i)],p=pick(pool);
- return typeof p==='string'?GEN[p]():fromBank(b[p]);
+ return typeof p==='string'?gen(p):fromBank(b[p]);
 }
 const TIPS={Math:'percentages, ratios, work/rate and averages: learn the shortcuts in the study guide',Series:'differences, ratios, alternating and letter series: write the gaps between terms',Verbal:'synonyms, antonyms, analogies and proverbs: read and learn word families',Logic:'syllogisms and true/false/uncertain items: only use what the statement says',Attention:'duplicate and mismatch checks: compare in chunks of 3–4 characters'};
 // Rules: accuracy decides what to study, average time decides whether speed is the gap.
@@ -517,7 +544,7 @@ function advice(by,o){const tag={},study=[],speed=[],keep=[],skip=[],out=[];
  if(o.wrong>o.n*.3&&o.used<o.secs*.7)pace.push('You finished early with many wrong answers: slow down slightly and reread the question.');
  if(pace.length)out.push(`<h3>Time management</h3><ul>${pace.map(x=>`<li>${x}</li>`).join('')}</ul>`);
  return{tag,html:out.join('')||'<p>Nothing to fix. Retake a different test to confirm.</p>'}}
-if(typeof document==='undefined'){globalThis.__wl={GEN,BANK,buildExam,nextPractice,CATS,NFIX,PER,advice}}else{
+if(typeof document==='undefined'){globalThis.__wl={GEN,GL,BANK,bankLevel,buildLevel,LVQ,buildExam,nextPractice,CATS,NFIX,PER,advice}}else{
 
 const $=s=>document.querySelector(s);
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -527,18 +554,23 @@ function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'simulacro
 addEventListener('hashchange',route);route();
 const isOn=v=>$('#v-'+v).classList.contains('on');
 
-let S={mode:'setup',n:50,secs:720,test:1,label:'Test 1',qs:[],ans:[],spent:[],at:0,i:0,end:0},tick=null;
+let S={mode:'setup',n:50,secs:720,test:1,lv:0,label:'Test 1',qs:[],ans:[],spent:[],at:0,i:0,end:0},tick=null;
 const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function renderFixed(){const h=store.get('wl-hist',[]);
  $('#fixed').innerHTML=Array.from({length:NFIX},(_,i)=>{const t=i+1,runs=h.filter(x=>x.l==='Test '+t),best=runs.length?Math.max(...runs.map(x=>+x.ok)):null;
   return `<button class="preset${S.test===t?' on':''}" data-t="${t}"><b>Test ${t}</b><small>${best===null?'Not taken':`Best ${best}/50 · ${runs.length} ${runs.length>1?'tries':'try'}`}</small></button>`}).join('')}
-function choose(b){for(const x of document.querySelectorAll('.preset'))x.classList.toggle('on',x===b);
- if(b.dataset.t){S.test=+b.dataset.t;S.n=50;S.secs=720;S.label='Test '+S.test}else{S.test=0;S.n=+b.dataset.n;S.secs=+b.dataset.s;S.label=b.querySelector('b').textContent}
- $('#start').textContent='Start '+(S.test?S.label:S.label.toLowerCase()+' test')}
+const unl=()=>store.get('wl-unl',1),bests=()=>store.get('wl-lvbest',{});
+function renderLevels(){const u=unl(),bs=bests();
+ $('#levels').innerHTML=LVN.map((name,i)=>{const lv=i+1,b=bs[name],open=lv<=u;
+  return `<button class="preset${S.lv===lv?' on':''}" data-lv="${lv}"${open?'':' disabled'}><b>${name}</b><small>${!open?`Locked: ${PASS}/20 on ${LVN[i-1]}`:b==null?'Not taken':`Best ${b}/20${b>=PASS?' · passed':''}`}</small><div class="lvbar"><i style="width:${Math.round((b||0)/LVQ*100)}%"></i></div></button>`}).join('')}
+function choose(b){S.lv=0;for(const x of document.querySelectorAll('.preset'))x.classList.toggle('on',x===b);
+ if(b.dataset.lv){S.test=0;S.lv=+b.dataset.lv;S.n=LVQ;S.secs=LVS;S.label=LVN[S.lv-1]+' level'}else if(b.dataset.t){S.test=+b.dataset.t;S.n=50;S.secs=720;S.label='Test '+S.test}else{S.test=0;S.n=+b.dataset.n;S.secs=+b.dataset.s;S.label=b.querySelector('b').textContent}
+ $('#start').textContent='Start '+(S.test||S.lv?S.label:S.label.toLowerCase()+' test')}
+$('#levels').addEventListener('click',e=>{const b=e.target.closest('.preset');if(b&&!b.disabled)choose(b)});
 $('#fixed').addEventListener('click',e=>{const b=e.target.closest('.preset');if(b)choose(b)});
 $('#presets').addEventListener('click',e=>{const b=e.target.closest('.preset');if(b)choose(b)});
 function show(m){S.mode=m;$('#setup').hidden=m!=='setup';$('#exam').hidden=m!=='exam';$('#done').hidden=m!=='done'}
-function start(){S.qs=buildExam(S.n,S.test);S.ans=Array(S.n).fill(null);S.spent=Array(S.n).fill(0);S.i=0;S.at=Date.now();S.end=S.at+S.secs*1000;show('exam');renderQ();clearInterval(tick);tick=setInterval(upd,250);upd();scrollTo(0,0)}
+function start(){S.qs=S.lv?buildLevel(S.lv):buildExam(S.n,S.test);S.ans=Array(S.n).fill(null);S.spent=Array(S.n).fill(0);S.i=0;S.at=Date.now();S.end=S.at+S.secs*1000;show('exam');renderQ();clearInterval(tick);tick=setInterval(upd,250);upd();scrollTo(0,0)}
 $('#start').onclick=start;
 function upd(){const left=(S.end-Date.now())/1000;$('#timer').textContent=fmt(left);$('#timer').classList.toggle('low',left<60);if(left<=0)finish()}
 function renderQ(){const q=S.qs[S.i],n=S.qs.length,done=S.ans.filter(x=>x!==null).length;
@@ -559,26 +591,34 @@ function finish(){if(S.mode!=='exam')return;clearInterval(tick);stamp();
  const scaled=Math.round(ok/n*50),h=store.get('wl-hist',[]),d=new Date();
  h.unshift({l:S.label,d:`${d.getMonth()+1}/${d.getDate()} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`,n,ok});store.set('wl-hist',h.slice(0,30));
  const verdict=scaled>=32?'Excellent: well above average. Keep this pace.':scaled>=28?'Competitive for technical roles. Drill your weakest category.':scaled>=21?'Above the general average. Speed is the gap: do sprints and skip faster.':'Below average for now. Use topic drills and retake tomorrow.';
+ let lvmsg='',next=null;
+ if(S.lv){const name=LVN[S.lv-1],bs=bests();bs[name]=Math.max(bs[name]||0,ok);store.set('wl-lvbest',bs);
+  const gain=ok>=JUMP?2:ok>=PASS?1:0,u=Math.min(3,Math.max(unl(),S.lv+gain));store.set('wl-unl',u);
+  next=gain&&S.lv<3?Math.min(3,S.lv+gain):null;
+  lvmsg=gain?(S.lv===3?'<p class="ok"><b>Hard level passed.</b> You are ready: take the full 50-question tests.</p>':`<p class="ok"><b>Level passed.</b> ${gain===2&&S.lv===1?'Strong score: Medium skipped, Hard unlocked.':LVN[next-1]+' unlocked.'}</p>`):`<p class="no"><b>${PASS}/20 to pass.</b> Read the explanations below, drill the weak category, then retry.</p>`}
+ const byLv=[1,2,3].map(l=>{const ks=S.qs.map((q,k)=>k).filter(k=>S.qs[k].d===l);return ks.length?`${LVN[l-1]} ${ks.filter(k=>S.ans[k]===S.qs[k].a).length}/${ks.length}`:''}).filter(Boolean).join(' · ');
  const sec=x=>Math.round(x)+' s',slow=S.qs.map((q,k)=>k).filter(k=>S.spent[k]>30);
  const adv=advice(by,{n,answered,used,secs:S.secs,slow:slow.length,wrong:answered-ok});
  $('#done').innerHTML=`<div class="grid2"><div class="panel"><p class="meta">${esc(S.label)} · result</p><div class="big">${ok}<span style="font-size:.4em;color:var(--mut)"> / ${n}</span></div>
- <p>${n!==50?`Equivalent to <b>${scaled} of 50</b>. `:''}${verdict}</p><p class="meta">You answered ${answered} of ${n} in ${fmt(used)} · ${answered?Math.round(used/answered):0} s per answer (target: 14 s) · ${slow.length} questions took over 30 s.</p>
- <div class="row"><button class="btn pri" id="again">${S.test&&S.test<NFIX?'Next: Test '+(S.test+1):'Another test'}</button><button class="btn" id="tosetup">All tests</button></div></div>
+ ${lvmsg}<p>${n!==50?`Equivalent to <b>${scaled} of 50</b>. `:''}${verdict}</p><p class="meta">By difficulty: ${byLv}</p><p class="meta">You answered ${answered} of ${n} in ${fmt(used)} · ${answered?Math.round(used/answered):0} s per answer (target: 14 s) · ${slow.length} questions took over 30 s.</p>
+ <div class="row"><button class="btn pri" id="again">${S.lv?(next?'Next: '+LVN[next-1]+' level':S.lv===3&&ok>=PASS?'Start Test 1':'Retry '+LVN[S.lv-1]):S.test&&S.test<NFIX?'Next: Test '+(S.test+1):'Another test'}</button><button class="btn" id="tosetup">All tests</button></div></div>
  <div class="panel"><h3>By category</h3><div class="scroll"><table class="stack"><thead><tr><th>Category</th><th>Correct</th><th>Avg time</th><th>Verdict</th></tr></thead><tbody>${CATS.filter(c=>by[c].t).map(c=>{const x=by[c];return `<tr><td>${c}</td><td>${x.o}/${x.t}</td><td>${x.a?sec(x.s/x.a):'–'}</td><td>${adv.tag[c]}</td></tr>`}).join('')}</tbody></table></div></div></div>
  <div class="panel" style="margin-top:20px"><h2>What to do next</h2><div class="advice">${adv.html}</div></div>
  <div class="panel" style="margin-top:20px"><h2>All your answers</h2><div class="chips" id="flt"><button class="chip on" data-f="all">All ${n}</button><button class="chip" data-f="bad">Wrong or skipped ${n-ok}</button><button class="chip" data-f="slow">Over 30 s ${slow.length}</button></div>
  <div id="alist">${S.qs.map((q,k)=>{const u=S.ans[k],good=u===q.a,st=good?'<span class="ok">Correct</span>':u===null?'<span class="no">Skipped</span>':'<span class="no">Wrong</span>';
-  return `<details class="rev" data-bad="${good?0:1}" data-slow="${S.spent[k]>30?1:0}"${good?'':' open'}><summary><span class="meta">#${k+1}</span> <span class="qtag">${q.cat}</span> ${st} <span class="meta">· ${sec(S.spent[k])}</span></summary><div class="qt${q.cat==='Attention'?' mono':''}">${esc(q.q)}</div>
+  return `<details class="rev" data-bad="${good?0:1}" data-slow="${S.spent[k]>30?1:0}"${good?'':' open'}><summary><span class="meta">#${k+1}</span> <span class="qtag">${q.cat}</span> <span class="meta">${LVN[q.d-1]}</span> ${st} <span class="meta">· ${sec(S.spent[k])}</span></summary><div class="qt${q.cat==='Attention'?' mono':''}">${esc(q.q)}</div>
   <div>${u===null?'':`<span class="${good?'ok':'no'}">Your answer: ${esc(q.opts[u])}</span> · `}<span class="ok">Correct: ${esc(q.opts[q.a])}</span></div><div class="exp">${esc(q.exp)}</div></details>`}).join('')}</div></div>`;
  $('#flt').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const f=b.dataset.f;for(const x of $('#flt').children)x.classList.toggle('on',x===b);for(const r of $('#alist').children)r.hidden=f!=='all'&&r.dataset[f]!=='1'});
  for(const b of $('#done').querySelectorAll('[data-drill]'))b.onclick=()=>drill(b.dataset.drill);
  show('done');renderHist();scrollTo(0,0);
- $('#again').onclick=()=>{if(S.test&&S.test<NFIX){S.test++;S.label='Test '+S.test;renderFixed();choose($(`#fixed [data-t="${S.test}"]`))}start()};
+ $('#again').onclick=()=>{if(S.lv){const t=next?$(`#levels [data-lv="${next}"]`):S.lv===3&&ok>=PASS?$('#fixed [data-t="1"]'):$(`#levels [data-lv="${S.lv}"]`);choose(t)}else if(S.test&&S.test<NFIX){S.test++;S.label='Test '+S.test;renderFixed();choose($(`#fixed [data-t="${S.test}"]`))}start()};
  $('#tosetup').onclick=()=>show('setup')}
 function drill(c){location.hash='practica';const b=$(`#chips [data-c="${c}"]`);if(b)b.click();scrollTo(0,0)}
 function renderHist(){const h=store.get('wl-hist',[]);$('#histEmpty').hidden=h.length>0;
- $('#hist').innerHTML=h.slice(0,12).map(x=>`<li><span>${esc(x.l||'Test')} · ${esc(x.d)}</span><span class="track"><i style="width:${Math.round(x.ok/x.n*100)}%"></i></span><span>${+x.ok}/${+x.n}</span></li>`).join('');renderFixed()}
+ renderLevels();$('#hist').innerHTML=h.slice(0,12).map(x=>`<li><span>${esc(x.l||'Test')} · ${esc(x.d)}</span><span class="track"><i style="width:${Math.round(x.ok/x.n*100)}%"></i></span><span>${+x.ok}/${+x.n}</span></li>`).join('');renderFixed()}
 renderHist();
+// open on the learner's current level until the whole path is passed
+{const u=unl();if(!(u===3&&(bests().Hard||0)>=PASS))choose($(`#levels [data-lv="${u}"]`))}
 
 let P={cat:'All',q:null,done:false,ok:0,t:0,streak:0};
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toUpperCase();let i='12345'.indexOf(k);if(i<0)i='ABCDE'.indexOf(k);
