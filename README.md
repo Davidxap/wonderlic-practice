@@ -14,7 +14,7 @@ Take a full timed test, see every answer and how long each one took, and get a s
 | **Results** | Score, pace, time spent on every question, accuracy and average time per category, and the full answer list with an explanation for each item. Filter by wrong or skipped, or by questions over 30 s. |
 | **Study advice** | For each category: *Study first*, *Build speed*, or *Don't spend time here*, plus time-management tips (ran out of time, stopped early, rushed). One click opens a drill for that category. |
 | **Topic drills** | Untimed questions with instant feedback, filtered by Math, Series, Verbal, Logic or Attention. |
-| **Study guide** | Time strategy, question types, a worked lesson per category, vocabulary, mental math tables and a five-day plan. |
+| **Study guide** | Time strategy, question types, tips for the untimed personality and motivation parts, a worked lesson per category, vocabulary, mental math tables and a five-day plan. |
 | **Official docs** | Links to Wonderlic's own pages and its free sample assessment. |
 
 ## How to use it
@@ -30,7 +30,7 @@ On purpose, there is almost nothing here.
 
 - **One file**: `index.html` holds the HTML, CSS and plain JavaScript. No framework, no build step, no dependencies.
 - **No backend**: everything runs in the browser. Attempt history is saved in `localStorage` and never leaves the device.
-- **Questions**: about 70 hand-written items (`BANK`) plus generators (`GEN`) that create new math, series, logic and attention questions with explanations. The fixed tests use a seeded random generator, so they come out the same every time.
+- **Questions**: about 70 hand-written items (`BANK`) plus generators (`GEN`) that create new math, series, verbal (synonyms, antonyms, analogies, odd one out, word scrambles), logic (syllogisms, ordering) and attention questions with explanations. The fixed tests use a seeded random generator, so they come out the same every time.
 - **Tests**: `test.mjs` runs with plain Node, no packages.
 
 ```

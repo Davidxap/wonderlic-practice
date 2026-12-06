@@ -141,7 +141,20 @@ summary{cursor:pointer;list-style-position:outside}
 <section id="v-guia" class="view"><div class="doc">
  <section><h2>What you will face</h2>
  <p>According to Wonderlic's own pages, the hiring assessment (Wonderlic Select, formerly WonScore) has three parts. Only the first one, <b>cognitive ability</b>, has right and wrong answers: <b>50 questions in 12 minutes</b>, with no calculator, dictionary or other resources. The <b>personality</b> and <b>motivation</b> parts are untimed; answer them honestly and consistently. The whole assessment takes about 35 minutes.</p>
- <p>Scoring: one point per correct answer, no penalty for wrong answers. The often-quoted average is about 20–21 out of 50 (approximate, from third-party sources). For technical roles, aim for <b>28 or more</b> on your practice tests.</p></section>
+ <p>Scoring: one point per correct answer, no penalty for wrong answers. The often-quoted average is about 20–21 out of 50 (approximate, from third-party sources). For technical roles, aim for <b>28 or more</b> on your practice tests.</p>
+ <h3>Personality and motivation parts</h3>
+ <ul>
+  <li><b>No right answers, no timer.</b> Read each statement once and answer with your first honest reaction.</li>
+  <li><b>Be consistent.</b> The same trait is asked several times in different words; trying to look "perfect" produces contradictions that are easy to spot.</li>
+  <li><b>Avoid always picking the extremes or always the middle.</b> Use the full scale where it truly fits you.</li>
+  <li><b>Think about work, not home.</b> Answer as the person you are on a normal workday.</li>
+ </ul>
+ <h3>Before you start</h3>
+ <ul>
+  <li><b>Pick your strongest language.</b> If the assessment offers a language selector, set it before you begin.</li>
+  <li>Quiet room, stable connection, scratch paper and a pen if allowed, phone away. Plan the full hour in one sitting.</li>
+  <li>Take one full practice test the day before, not the morning of: arrive fresh.</li>
+ </ul></section>
 
  <section><h2>Time strategy: where the points come from</h2>
  <ol>
@@ -293,6 +306,29 @@ function near(n,f=String,step=1){const out=[];for(const d of shuf([-3,-2,-1,1,2,
 const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 
+const cap=x=>x[0].toUpperCase()+x.slice(1);
+// [word, synonym, antonym]: words kept far apart in meaning so distractors never fit
+const WORDS=[['ABANDON','Desert','Keep'],['ACCURATE','Exact','Wrong'],['BRIEF','Short','Long'],['CAUTIOUS','Careful','Reckless'],['COURAGEOUS','Brave','Cowardly'],['DIMINISH','Reduce','Increase'],['DURABLE','Sturdy','Fragile'],['EAGER','Keen','Indifferent'],['ELEGANT','Graceful','Clumsy'],['EXPLICIT','Stated','Implied'],['FEEBLE','Weak','Strong'],['HOSTILE','Unfriendly','Friendly'],['IMMENSE','Huge','Tiny'],['MUNDANE','Ordinary','Extraordinary'],['NOVICE','Beginner','Expert'],['OBSTINATE','Stubborn','Flexible'],['PRUDENT','Wise','Foolish'],['RAPID','Fast','Slow'],['REVERE','Respect','Despise'],['TRANQUIL','Calm','Agitated'],['VACANT','Empty','Occupied'],['VIVID','Bright','Dull'],['CONCEAL','Hide','Reveal'],['GENUINE','Real','Fake'],['HAZARDOUS','Dangerous','Safe'],['OPTIMISTIC','Hopeful','Pessimistic'],['FLAWLESS','Perfect','Defective'],['TIMID','Shy','Bold'],['ANCIENT','Old','Modern'],['VERIFY','Confirm','Disprove'],['PERMIT','Allow','Forbid'],['PRIMARY','Main','Secondary'],['LUCID','Clear','Confusing'],['ABRUPT','Sudden','Gradual'],['FRAIL','Delicate','Robust'],['ACQUIRE','Obtain','Lose']];
+const ANALOG=[['worker → tool',[['carpenter','hammer'],['painter','brush'],['surgeon','scalpel'],['writer','pen'],['farmer','plow']]],
+ ['adult → young animal',[['cat','kitten'],['dog','puppy'],['cow','calf'],['sheep','lamb'],['horse','foal']]],
+ ['part → whole',[['page','book'],['petal','flower'],['finger','hand'],['key','keyboard'],['brick','wall']]],
+ ['animal → its group',[['wolf','pack'],['fish','school'],['bird','flock'],['bee','swarm'],['lion','pride']]],
+ ['opposites',[['hot','cold'],['early','late'],['full','empty'],['victory','defeat'],['ascend','descend']]]];
+const ODD=[['birds',['Eagle','Sparrow','Owl','Parrot','Robin']],['mammals',['Dog','Whale','Horse','Tiger','Rabbit']],['furniture',['Chair','Table','Sofa','Desk','Bed']],['tools',['Hammer','Saw','Wrench','Pliers','Drill']],['colors',['Red','Blue','Green','Yellow','Purple']],['units of time',['Second','Hour','Week','Month','Year']],['emotions',['Joy','Anger','Fear','Sadness','Surprise']]];
+const SCRAMBLE=[['Water freezes at zero degrees Celsius',1],['A week has seven days',1],['The sun rises in the east',1],['A triangle has three sides',1],['Fish live in water',1],['Steam is hotter than ice',1],['A year has ten months',0],['The moon is bigger than the earth',0],['Fresh snow is usually black',0],['A square has five sides',0],['Dogs are a kind of bird',0],['Spiders have six legs',0]];
+const PEOPLE=['Ana','Ben','Carl','Dina','Eva','Frank','Gina','Hugo'];
+const COMPARE=[['taller','shorter','tallest','shortest'],['older','younger','oldest','youngest'],['faster','slower','fastest','slowest'],['heavier','lighter','heaviest','lightest']];
+const NONSENSE=['Zorks','Plims','Mards','Tevs','Gribs','Snurfs','Blads','Quons'];
+// [form, verdict, why]: A/B/C become nonsense words so only the form matters
+const SYLLO=[['All A are B. All B are C. Therefore, all A are C.','True','Chain: A ⊂ B ⊂ C, so every A is a C.'],
+ ['All A are B. Some B are C. Therefore, some A are C.','Uncertain','The B that are C may not include any A.'],
+ ['No A are B. All C are A. Therefore, no C are B.','True','Every C is an A, and no A is a B.'],
+ ['All A are B. All C are B. Therefore, all A are C.','Uncertain','Sharing B says nothing about A and C.'],
+ ['Some A are B. All B are C. Therefore, some A are C.','True','The A that are B are also C.'],
+ ['All A are B. No B are C. Therefore, some A are C.','False','No B is a C, and every A is a B, so no A is a C.'],
+ ['No A are B. No B are C. Therefore, no A are C.','Uncertain','Two "no" premises never give a conclusion.']];
+const SURN=['Henderson','McAllister','Robertson','Fitzgerald','Thompson','Washburn','Castellano','Abernathy'];
+const STREET=['Oak Street','Maple Avenue','Lincoln Road','Birchwood Lane','Harbor Drive','Elm Court'];
 const GEN={
 pct(){const p=pick([10,15,20,25,30,40]),pr=R(4,30)*10,off=pr*p/100,a=pr-off;
  return mk('Math',`A jacket normally costs $${pr}. It is on sale for ${p}% off. What is the sale price?`,usd(a),[usd(off),...near(a,usd,5)],`Discount: ${p}% of ${pr} = ${off}. Price: ${pr} − ${off} = ${usd(a)}. Shortcut: ${pr} × ${(100-p)/100}.`)},
@@ -336,7 +372,35 @@ letters(){const inc=rnd()<.5,k=pick([2,3,4]);let s=R(0,5);const o=[];for(let i=0
  return mk('Series',`Which letter comes next?\n${o.map(i=>AZ[i]).join('   ')}   ___`,AZ[nx],[nx-2,nx-1,nx+1,nx+2].filter(i=>i>=0&&i<26).map(i=>AZ[i]),inc?'Growing jumps: +1, +2, +3, +4, +5.':`Move ${k} letters forward each time. Turn letters into numbers (A=1…) if unsure.`)},
 dup(){const C=[...'ABCDEFGHJKLMNPRSTVWXYZ23456789'],code=()=>Array.from({length:7},(_,i)=>i===3?'-':pick(C)).join('');let same=0;const rows=[];
  for(let i=0;i<5;i++){const x=code();let y=x;if(rnd()<.5){const p=pick([0,1,2,4,5,6]);let ch;do ch=pick(C);while(ch===x[p]);y=x.slice(0,p)+ch+x.slice(p+1)}else same++;rows.push(x+'    '+y)}
- return mk('Attention',`How many of these pairs are EXACT duplicates?\n${rows.join('\n')}`,same,shuf([0,1,2,3,4,5].filter(v=>v!==same)),`Compare in chunks of three characters. There were ${same} identical pairs.`)}
+ return mk('Attention',`How many of these pairs are EXACT duplicates?\n${rows.join('\n')}`,same,shuf([0,1,2,3,4,5].filter(v=>v!==same)),`Compare in chunks of three characters. There were ${same} identical pairs.`)},
+syn(){const[w,s,a]=pick(WORDS),o=shuf(WORDS.filter(x=>x[0]!==w)).slice(0,3).map(x=>x[1]);
+ return mk('Verbal',`Which word is most nearly the SAME as ${w}?`,s,[a,...o],`${cap(w.toLowerCase())} means ${s.toLowerCase()}; "${a}" is its opposite, a common trap.`)},
+ant(){const[w,s,a]=pick(WORDS),o=shuf(WORDS.filter(x=>x[0]!==w)).slice(0,3).map(x=>x[2]);
+ return mk('Verbal',`Which word is most nearly OPPOSITE to ${w}?`,a,[s,...o],`${cap(w.toLowerCase())} means ${s.toLowerCase()}, so the opposite is ${a.toLowerCase()}. Read OPPOSITE twice: "${s}" is the trap.`)},
+analogy(){const ri=R(0,ANALOG.length-1),[rel,pairs]=ANALOG[ri],[p1,p2,p3]=shuf(pairs),up=x=>x.toUpperCase();
+ const others=shuf(ANALOG.filter((_,i)=>i!==ri)).slice(0,3).map(r=>pick(r[1])[1]);
+ return mk('Verbal',`${up(p1[0])} is to ${up(p1[1])} as ${up(p2[0])} is to:`,cap(p2[1]),[cap(p3[0]),...others.map(cap)],`Relation: ${rel}. Say it as a sentence ("${p1[0]} → ${p1[1]}") and apply it to ${p2[0]}.`)},
+odd(){const[A,B]=shuf(ODD),inn=shuf(A[1]).slice(0,4),out=pick(B[1]);
+ return mk('Verbal',`Which word does NOT belong? ${shuf([...inn,out]).join(', ')}`,out,inn,`${inn.join(', ')} are ${A[0]}; ${out} is not.`)},
+scramble(){const[s,t]=pick(SCRAMBLE),w=s.toLowerCase().split(' ');let m;do m=shuf(w);while(m.join(' ')===w.join(' '));
+ return mk('Verbal',`Rearrange the words into a sentence. Is the sentence true or false?\n${m.join('  ')}`,t?'True':'False',[t?'False':'True'],`The sentence is "${s}." That is ${t?'true':'false'}.`)},
+order(){const n=pick([3,4]),p=shuf(PEOPLE).slice(0,n),[adj,lo,top,bot]=pick(COMPARE);
+ const clues=shuf(p.slice(1).map((y,i)=>rnd()<.5?`${p[i]} is ${adj} than ${y}.`:`${y} is ${lo} than ${p[i]}.`)),k=pick([0,n-1,1]);
+ const ask=k===0?`the ${top}`:k===n-1?`the ${bot}`:`the second ${top}`;
+ return mk('Logic',`${clues.join(' ')} Who is ${ask}?`,p[k],[...p.filter((_,i)=>i!==k),'Cannot tell'],`Chain the clues into one line, ${top} first: ${p.join(' > ')}.`)},
+syllo(){const[a,b,c]=shuf(NONSENSE),[f,ok,why]=pick(SYLLO);
+ return mk('Logic',f.replace(/\bA\b/g,a).replace(/\bB\b/g,b).replace(/\bC\b/g,c)+' The conclusion is:',ok,['True','False','Uncertain'].filter(x=>x!==ok),why)},
+names(){let same=0;const rows=[];
+ for(let i=0;i<5;i++){const x=rnd()<.5?`${pick(SURN)}, ${pick([...AZ])}. ${pick([...AZ])}.`:`${R(100,9899)} ${pick(STREET)}`;let y=x;
+  if(rnd()<.5){const idx=[...x].map((c,j)=>/[A-Za-z0-9]/.test(c)?j:-1).filter(j=>j>=0),j=pick(idx),pool=/\d/.test(x[j])?'0123456789':/[A-Z]/.test(x[j])?AZ:AZ.toLowerCase();let ch;do ch=pick([...pool]);while(ch===x[j]);y=x.slice(0,j)+ch+x.slice(j+1)}else same++;
+  rows.push(x.padEnd(24)+y)}
+ return mk('Attention',`How many of these pairs are EXACTLY the same?\n${rows.join('\n')}`,same,shuf([0,1,2,3,4,5].filter(v=>v!==same)),`Compare each pair chunk by chunk: numbers, then each word. There were ${same} identical pairs.`)},
+interest(){const P=R(2,20)*100,r=R(2,8),t=R(2,5),I=P*r*t/100;
+ return mk('Math',`You deposit $${P} at ${r}% simple interest per year. How much interest do you earn in ${t} years?`,usd(I),[usd(P*r/100),usd(P+I),...near(I,usd,P/100)],`One year: ${r}% of ${P} = ${P*r/100}. Times ${t} years = ${usd(I)}. Interest only, not the final balance.`)},
+convert(){const t=R(0,2);
+ if(t===0){const f=R(2,9),i=R(1,11),a=f*12+i;return mk('Math',`How many inches are in ${f} feet ${i} inches?`,a,[f*10+i,f+i,...near(a)],`${f} × 12 = ${f*12}, plus ${i} = ${a}.`)}
+ if(t===1){const h=R(1,5),m=pick([5,10,15,20,25,30,40,45,50]),a=h*60+m;return mk('Math',`A flight lasts ${h} hours ${m} minutes. How many minutes is that?`,a,[h*100+m,h*60,...near(a,String,5)],`${h} × 60 = ${h*60}, plus ${m} = ${a}.`)}
+ const y=R(2,6),a=y*3;return mk('Math',`How many feet are in ${y} yards?`,a,[y*12,y*36,...near(a)],`1 yard = 3 feet: ${y} × 3 = ${a}.`)}
 };
 
 // [category, question, correct, wrongs, explanation]
