@@ -37,6 +37,7 @@ On purpose, there is almost nothing here.
 
 ```
 index.html   the whole app
+icon.svg     tab and home-screen icon
 test.mjs     self-check: node test.mjs
 README.md
 LICENSE      MIT
